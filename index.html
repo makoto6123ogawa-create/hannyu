@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>搬入計画</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="搬入計画">
+<meta name="theme-color" content="#17202c">
+<script>
+/* 搬入計画ボード（Google Apps Script）への入口。
+   ホーム画面のアイコンから開いたとき（?app=1）は、すぐにボードへ移動する。 */
+var APP = 'https://script.google.com/macros/s/AKfycbwQXfeNhbIYhxCPa5kgvQVL1W2trWDCyqCN7hMESqT8BRUKDb-seGr_qKXlNCMhXc3EhQ/exec';
+var q = new URLSearchParams(location.search), site = q.get('site');
+try { if (site && /^[A-Za-z0-9_-]{1,20}$/.test(site)) localStorage.setItem('hannyu_site', site); else site = localStorage.getItem('hannyu_site'); } catch (e) {}
+if (!site || !/^[A-Za-z0-9_-]{1,20}$/.test(site)) site = 'cbs';
+var BOARD = APP + '?site=' + encodeURIComponent(site);
+if (q.get('app') === '1') location.replace(BOARD);
+</script>
+<style>
+:root{--bg:#f2f3f5;--surface:#fff;--ink:#17202c;--muted:#5a6575;--line:#d9dde4;--accent:#f2b705}
+@media (prefers-color-scheme:dark){:root{--bg:#0e131a;--surface:#16202b;--ink:#e6eaf0;--muted:#98a3b3;--line:#2a3644;--accent:#f5c232}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+.sign{background:#17202c;color:#f4f6f8}
+.sign::after{content:"";display:block;height:8px;background:repeating-linear-gradient(-45deg,#f2b705 0 12px,#17202c 12px 24px)}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.sign .wrap{display:flex;gap:14px;align-items:center;padding-block:18px 16px}
+.sign img{width:56px;height:56px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:#f2b705;font-weight:700}
+h1{margin:2px 0 0;font-size:26px;line-height:1.25}
+.go{display:block;margin:24px 0 18px;padding:18px 16px;border-radius:12px;background:var(--accent);color:#17202c;text-align:center;font-size:20px;font-weight:700;text-decoration:none}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:16px}
+.card ol{margin:0;padding-left:1.3em}.card li{margin:2px 0}
+.note{font-size:13px;color:var(--muted);margin:0 0 32px}
+</style>
+</head>
+<body>
+<header class="sign"><div class="wrap"><img src="icon-192.png" alt=""><div><div class="eyebrow">現場の搬入計画アプリ</div><h1>搬入計画ボード</h1></div></div></header>
+<main class="wrap">
+<a class="go" id="go" href="#">搬入計画を開く →</a>
+<div class="card"><h2>ホーム画面に追加すると、アイコンからすぐ開けます</h2>
+<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">このページを開いた状態で、次の操作をしてください。</p>
+<b style="font-size:14px">Android（Chrome）</b>
+<ol><li>右上の「︙」を押す</li><li>「ホーム画面に追加」→「追加」</li></ol>
+<b style="font-size:14px;display:block;margin-top:8px">iPhone（Safari）</b>
+<ol><li>下の共有ボタン（□に↑）を押す</li><li>「ホーム画面に追加」→「追加」</li></ol>
+</div>
+<p class="note">ホーム画面のアイコンから開くと、自動で搬入計画のページに移動します。</p>
+</main>
+<script>document.getElementById('go').href = BOARD;</script>
+</body>
+</html>
